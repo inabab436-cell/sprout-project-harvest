@@ -32,6 +32,21 @@
  */
 
 @theme inline {
+  --font-sans: "Almarai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Almarai", ui-sans-serif, system-ui, sans-serif;
+  --font-google: "Google Sans", "Almarai", ui-sans-serif, system-ui, sans-serif;
+  /* Chat messages and the message box only: a clear reading face for Arabic and Latin. */
+  --font-chat: "IBM Plex Sans Arabic", "Almarai", ui-sans-serif, system-ui, sans-serif;
+  --color-chat: var(--chat);
+  --color-halo: var(--halo);
+  --color-tint: var(--tint);
+  --color-rose: var(--rose);
+  --color-gold: var(--gold);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-online: var(--online);
+  --shadow-glow: var(--shadow-glow);
+  --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,85 +89,340 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* One calm light palette for the whole app: white, light blue and indigo, with a few soft accents. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  color-scheme: light;
+  --radius: 1rem;
+  --background: oklch(0.985 0.008 255);
+  --foreground: oklch(0.27 0.04 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.27 0.04 265);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: oklch(0.56 0.14 264);
+  --primary-foreground: oklch(0.99 0.005 255);
+  --secondary: oklch(0.955 0.02 255);
+  --secondary-foreground: oklch(0.3 0.05 265);
+  --muted: oklch(0.955 0.02 255);
+  --muted-foreground: oklch(0.52 0.03 262);
+  --accent: oklch(0.94 0.03 255);
+  --accent-foreground: oklch(0.3 0.05 265);
+  /* Halo: the quiet accent line and ring. Tint: a faintly coloured surface. */
+  --halo: oklch(0.78 0.08 255);
+  --tint: oklch(0.94 0.035 258);
+  /* Soft accents that bring variety to the blue. */
+  --rose: oklch(0.68 0.12 12);
+  --gold: oklch(0.58 0.1 72);
+  --sky: oklch(0.72 0.1 228);
+  --mint: oklch(0.7 0.09 175);
+  /* The dot beside a fan who is in the app right now. */
+  --online: oklch(0.68 0.17 150);
+  /* The chat screen: the wall behind the messages, and the fill of my own bubbles. */
+  --chat: oklch(0.955 0.022 258);
+  --gradient-bubble: linear-gradient(135deg, oklch(0.6 0.15 256), oklch(0.5 0.17 274));
+  --gradient-primary: linear-gradient(135deg, oklch(0.7 0.1 235), oklch(0.58 0.14 270));
+  --shadow-glow: 0 10px 24px -14px oklch(0.56 0.14 264 / 45%);
+  --destructive: oklch(0.6 0.19 25);
+  --destructive-foreground: oklch(0.99 0.005 255);
+  --border: oklch(0.92 0.016 258);
+  --input: oklch(0.92 0.016 258);
+  --ring: oklch(0.66 0.12 262);
+  --shadow-soft: 0 14px 32px -20px oklch(0.45 0.1 262 / 40%);
+  --chart-1: oklch(0.56 0.14 264);
+  --chart-2: oklch(0.72 0.1 228);
+  --chart-3: oklch(0.7 0.09 175);
+  --chart-4: oklch(0.58 0.1 72);
+  --chart-5: oklch(0.68 0.12 12);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    background-color: var(--color-background);
   }
 
   body {
+    min-height: 100%;
     background-color: var(--color-background);
+    /* A faint blue wash from above, the only decoration behind every screen. */
+    background-image: radial-gradient(
+      120% 42% at 50% -10%,
+      color-mix(in oklab, var(--tint) 90%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Artist monogram: tint comes from the --h hue set inline per artist. */
+@utility monogram {
+  background-color: oklch(0.93 0.035 var(--h, 262));
+  color: oklch(0.45 0.08 var(--h, 262));
+}
+
+/* The brand gradient, as a fill and as coloured text. */
+@utility bg-brand {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-bubble {
+  background-image: var(--gradient-bubble);
+}
+
+@utility text-brand {
+  background-image: var(--gradient-primary);
+  background-clip: text;
+  color: transparent;
+}
+
+/* A gradient hairline ring around a round element. */
+@utility ring-brand {
+  background-image: var(--gradient-primary);
+  padding: 3px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@utility animate-float {
+  animation: float 5s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@utility animate-ripple {
+  animation: ripple 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@utility animate-dot {
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+/* The search screen: fans circling the artist, and a soft sweep passing over them. */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-orbit {
+  animation: orbit var(--orbit-time, 10s) linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* A light passing down over the artist's card. */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(360%);
+  }
+}
+
+@utility animate-scan {
+  animation: scan 3.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The colour behind the search screen, moving slowly. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -14px) scale(1.08);
+  }
+}
+
+@utility animate-drift {
+  animation: drift 14s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility radar-sweep {
+  background-image: conic-gradient(
+    from 0deg,
+    transparent 0 70%,
+    color-mix(in oklab, var(--primary) 20%, transparent)
+  );
+}
+
+/* Hidden for a moment while a saved English choice is applied (see __root.tsx). */
+html.lang-pending body {
+  visibility: hidden;
+}
+
+/* The "we found a fan" moment: two circles meet, a heart pops, the words rise. */
+@keyframes meet {
+  from {
+    transform: translateX(var(--meet-from)) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@utility animate-meet-start {
+  --meet-from: 3.5rem;
+  animation: meet 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  &:where(:dir(ltr)) {
+    --meet-from: -3.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-meet-end {
+  --meet-from: -3.5rem;
+  animation: meet 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  &:where(:dir(ltr)) {
+    --meet-from: 3.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility animate-pop {
+  animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.4s both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.4s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility animate-fill {
+  animation: fill 1.8s linear both;
+}
+
+/* Celebration on the "we found a fan" moment: paper pieces fall once across the screen. */
+@keyframes confetti {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--confetti-drift, 0), 104vh, 0) rotate(var(--confetti-spin, 540deg));
+    opacity: 0.85;
+  }
+}
+
+@utility animate-confetti {
+  animation: confetti var(--confetti-time, 1.7s) cubic-bezier(0.3, 0.55, 0.6, 1) var(--confetti-delay, 0s) both;
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
   }
 }
