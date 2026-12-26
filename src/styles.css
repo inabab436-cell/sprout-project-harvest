@@ -177,6 +177,12 @@
   color: oklch(0.45 0.08 var(--h, 262));
 }
 
+/* Another fan's colour picture: the hue comes from --h, set inline per fan. */
+@utility fan-avatar {
+  background-color: oklch(0.66 0.17 var(--h, 250));
+  color: oklch(0.99 0.01 var(--h, 250));
+}
+
 /* The brand gradient, as a fill and as coloured text. */
 @utility bg-brand {
   background-image: var(--gradient-primary);

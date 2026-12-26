@@ -38,6 +38,16 @@ select pg_temp.check((select v from t where k = 'chat') is not null, 'second fan
 select pg_temp.check(public.fanly_find_match(:a, array['elissa','nancy'])::text = (select v from t where k = 'chat'), 'first fan gets the same chat');
 select pg_temp.check((select artist_id from public.fanly_my_chats(:a)) = 'nancy', 'chat is about the shared artist');
 
+-- Nickname: A names B in their chat; only A sees it; empty words remove it.
+select pg_temp.check((select peer_nickname from public.fanly_my_chats(:a)) is null, 'no nickname until one is given');
+select pg_temp.check(public.fanly_name_peer(:a, (select v from t where k = 'chat')::uuid, '  Night   Star  ') = 'Night Star', 'nickname is trimmed');
+select pg_temp.check((select peer_nickname from public.fanly_my_chats(:a)) = 'Night Star', 'the fan sees the nickname they gave');
+select pg_temp.check((select peer_nickname from public.fanly_my_chats(:b)) is null, 'the named fan never sees it');
+select pg_temp.check(char_length(public.fanly_name_peer(:a, (select v from t where k = 'chat')::uuid, repeat('x', 40))) = 20, 'nickname is cut at 20 characters');
+select pg_temp.expect_fail(format($q$select public.fanly_name_peer(%L, %L, 'x')$q$, '00000000-0000-0000-0000-00000000000c', (select v from t where k = 'chat')), '%not a member%');
+select pg_temp.check(public.fanly_name_peer(:a, (select v from t where k = 'chat')::uuid, '   ') is null, 'empty nickname removes it');
+select pg_temp.check((select peer_nickname from public.fanly_my_chats(:a)) is null, 'removed nickname is gone');
+
 -- A sends; B reads it; both inboxes get the live push.
 select pg_temp.check((public.fanly_send_message(:a, (select v from t where k='chat')::uuid, '  hi  ')).body = 'hi', 'message is trimmed and stored');
 select pg_temp.check((select count(*) from public.fanly_chat_messages(:b, (select v from t where k='chat')::uuid)) = 1, 'other member reads the message');
@@ -117,6 +127,7 @@ select pg_temp.expect_fail($q$select public.fanly_find_match('00000000-0000-0000
 select pg_temp.expect_fail($q$select * from public.messages$q$, '%permission denied%');
 select pg_temp.expect_fail($q$select * from public.chat_members$q$, '%permission denied%');
 select pg_temp.expect_fail($q$select * from public.message_hides$q$, '%permission denied%');
+select pg_temp.expect_fail($q$select public.fanly_name_peer('00000000-0000-0000-0000-00000000000a', (select v from t where k='chat')::uuid, 'x')$q$, '%permission denied%');
 select pg_temp.expect_fail($q$select public.fanly_edit_message('00000000-0000-0000-0000-00000000000a', (select v from t where k='msg')::uuid, 'x')$q$, '%permission denied%');
 select pg_temp.expect_fail($q$select public.fanly_delete_message('00000000-0000-0000-0000-00000000000a', (select v from t where k='msg')::uuid, true)$q$, '%permission denied%');
 select pg_temp.expect_fail($q$select public.fanly_mark_read('00000000-0000-0000-0000-00000000000a', (select v from t where k='chat')::uuid)$q$, '%permission denied%');

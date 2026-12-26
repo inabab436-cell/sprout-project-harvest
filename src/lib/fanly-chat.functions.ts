@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { fanlyAuth } from "./fanly-auth.middleware";
 import * as chat from "./fanly-chat.server";
-import { chatIdInput, deleteInput, editInput, matchInput, sendInput } from "./fanly-rows";
+import { chatIdInput, deleteInput, editInput, matchInput, nicknameInput, sendInput } from "./fanly-rows";
 
 // Every function acts as context.userId, the fan verified by fanlyAuth.
 
@@ -74,3 +74,8 @@ export const pingFn = createServerFn({ method: "POST" })
     await chat.touchPresence(context.userId);
     return { ok: true };
   });
+
+export const namePeerFn = createServerFn({ method: "POST" })
+  .middleware([fanlyAuth])
+  .inputValidator((d) => nicknameInput.parse(d))
+  .handler(async ({ data, context }) => chat.namePeer(context.userId, data.chatId, data.nickname));

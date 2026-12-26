@@ -2,6 +2,7 @@
 // server has already verified; nothing here trusts an id sent by the browser.
 import { z } from "zod";
 import { getSupabaseAdmin } from "@/integrations/supabase/client.server";
+import { cleanNickname } from "./nickname";
 import { chatRowSchema, messageRowSchema, type ChatRow, type MessageRow } from "./fanly-rows";
 
 async function call(fn: string, args: Record<string, unknown>): Promise<unknown> {
@@ -80,4 +81,14 @@ export async function peerSeen(userId: string, chatId: string): Promise<string |
 /** "Still here": lets the owner's panel count who is online. Never fails a fan's request. */
 export async function touchPresence(userId: string): Promise<void> {
   await getSupabaseAdmin().rpc("fanly_touch_presence", { p_uid: userId });
+}
+
+/** Saves the name this fan gives the other fan of a chat, or removes it when nothing is left of the typed words. */
+export async function namePeer(userId: string, chatId: string, raw: string): Promise<string | null> {
+  const saved = await call("fanly_name_peer", {
+    p_uid: userId,
+    p_chat_id: chatId,
+    p_nickname: cleanNickname(raw),
+  });
+  return typeof saved === "string" ? saved : null;
 }

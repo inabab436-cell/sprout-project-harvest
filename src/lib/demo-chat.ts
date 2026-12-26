@@ -34,6 +34,7 @@ export function buildDemoChat(
     id: DEMO_CHAT_ID,
     artistId,
     alias: "482",
+    nickname: null,
     createdAt: now - 33 * MINUTE,
     blocked: false,
     reported: false,

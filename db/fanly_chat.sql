@@ -41,6 +41,9 @@ alter table public.messages add column if not exists deleted_at timestamptz;
 
 -- When each fan last opened the chat: the other fan's ticks turn double.
 alter table public.chat_members add column if not exists read_at timestamptz;
+-- The nickname this member gave the other fan of the chat; only this member sees it.
+alter table public.chat_members add column if not exists peer_nickname text
+  check (char_length(peer_nickname) between 1 and 20);
 
 -- "Delete for me": the message disappears for that one fan only.
 create table if not exists public.message_hides (
@@ -346,7 +349,8 @@ returns table (
   blocked boolean,
   reported boolean,
   last_deleted boolean,
-  peer_read_at timestamptz
+  peer_read_at timestamptz,
+  peer_nickname text
 )
 language sql
 stable
@@ -370,7 +374,8 @@ as $$
       where r.chat_id = c.id and r.reporter_id = me.user_id
     ),
     lm.deleted_at is not null,
-    peer.read_at
+    peer.read_at,
+    me.peer_nickname
   from public.chat_members me
   join public.chats c on c.id = me.chat_id
   join public.chat_members peer on peer.chat_id = c.id and peer.user_id <> me.user_id
@@ -387,6 +392,28 @@ as $$
   ) lm on true
   where me.user_id = p_uid
   order by coalesce(lm.created_at, c.created_at) desc;
+$$;
+
+-- ---------------------------------------------------------------- nickname
+
+-- The fan names the other fan of one of their chats; null or empty words remove
+-- the name. Only the fan who gave it ever sees it. Returns what was kept.
+create or replace function public.fanly_name_peer(p_uid uuid, p_chat_id uuid, p_nickname text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_name text := nullif(left(btrim(regexp_replace(coalesce(p_nickname, ''), '\s+', ' ', 'g')), 20), '');
+begin
+  update public.chat_members set peer_nickname = v_name
+  where chat_id = p_chat_id and user_id = p_uid;
+  if not found then
+    raise exception 'not a member of this chat';
+  end if;
+  return v_name;
+end;
 $$;
 
 -- ---------------------------------------------------------------- edit / delete
@@ -580,7 +607,8 @@ revoke all on function
   public.fanly_message_view(public.messages),
   public.fanly_edit_message(uuid, uuid, text),
   public.fanly_delete_message(uuid, uuid, boolean),
-  public.fanly_mark_read(uuid, uuid), public.fanly_typing(uuid, uuid)
+  public.fanly_mark_read(uuid, uuid), public.fanly_typing(uuid, uuid),
+  public.fanly_name_peer(uuid, uuid, text)
   from public, anon, authenticated;
 grant usage on schema public to service_role;
 grant execute on function
@@ -590,7 +618,8 @@ grant execute on function
   public.fanly_block_peer(uuid, uuid), public.fanly_report_peer(uuid, uuid),
   public.fanly_edit_message(uuid, uuid, text),
   public.fanly_delete_message(uuid, uuid, boolean),
-  public.fanly_mark_read(uuid, uuid), public.fanly_typing(uuid, uuid)
+  public.fanly_mark_read(uuid, uuid), public.fanly_typing(uuid, uuid),
+  public.fanly_name_peer(uuid, uuid, text)
   to service_role;
 
 -- ---------------------------------------------------------------- realtime

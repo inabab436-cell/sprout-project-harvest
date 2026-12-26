@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LogIn, UserRound } from "lucide-react";
+import { FanAvatar } from "@/components/FanAvatar";
 import { FanBadge } from "@/components/FanBadge";
 import { LangToggle, Screen, Wordmark, iconButton, primaryButton } from "@/components/Screen";
 import { SaveNote } from "@/components/SaveNote";
 import { getArtist } from "@/lib/artists";
 import { useFanly } from "@/lib/fanly-store";
-import { fanAlias, useT } from "@/lib/i18n";
+import { fanName, useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/chats")({
   head: () => ({
@@ -72,16 +73,17 @@ function Chats() {
                   <Link
                     to="/chat/$chatId"
                     params={{ chatId: chat.id }}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1.5 rounded-3xl border bg-card px-4 py-3.5 transition active:scale-[0.99] active:bg-secondary"
+                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-3xl border bg-card px-4 py-3.5 transition active:scale-[0.99] active:bg-secondary"
                   >
+                    <FanAvatar alias={chat.alias} className="row-span-2 size-11" />
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="shrink-0 text-[0.9375rem] font-bold">{fanAlias(chat.alias, t)}</span>
-                      <FanBadge artist={artist} className="min-w-0" />
+                      <span className="min-w-0 truncate text-[0.9375rem] font-bold">{fanName(chat, t)}</span>
+                      <FanBadge artist={artist} className="min-w-0 shrink-0" />
                     </span>
                     <span dir="ltr" className="pt-0.5 text-xs tabular-nums text-muted-foreground">
                       {timeFormat.format(last?.at ?? chat.createdAt)}
                     </span>
-                    <span className="col-span-2 block truncate text-sm text-muted-foreground">
+                    <span className="col-span-2 col-start-2 block truncate text-sm text-muted-foreground">
                       {last
                         ? last.deleted
                           ? t.deletedMessage

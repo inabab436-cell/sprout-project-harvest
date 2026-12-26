@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Ban, ChevronRight, EllipsisVertical, Flag, Heart, Search } from "lucide-react";
+import { Ban, ChevronRight, EllipsisVertical, Flag, Heart, Pencil, Search } from "lucide-react";
 import { PeerStatus } from "@/components/chat/PeerStatus";
-import { Monogram } from "@/components/Monogram";
+import { FanAvatar } from "@/components/FanAvatar";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,7 +19,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Artist } from "@/lib/artists";
 import { useT } from "@/lib/i18n";
 
 const ghostButton =
@@ -30,18 +29,20 @@ const menuItem = "h-11 gap-3 rounded-xl px-3 text-[0.9375rem] font-medium [&>svg
 /** Top of a chat: the way back, who the other fan is, and report / block behind one menu. */
 export function ChatHeader({
   alias,
-  artist,
+  fanNo,
   typing,
   seenAt,
   now,
   reported,
   shared,
   findTo,
+  onRename,
   onReport,
   onBlock,
 }: {
   alias: string;
-  artist: Artist;
+  /** The fan's number in this chat: it picks their colour. */
+  fanNo: string;
   typing: boolean;
   seenAt: number | null;
   now: number | null;
@@ -50,6 +51,8 @@ export function ChatHeader({
   shared: string;
   /** Where "find a fan" leads. */
   findTo: "/waiting" | "/pick";
+  /** Opens the sheet where this fan names the other one. */
+  onRename: () => void;
   onReport: () => void;
   onBlock: () => void;
 }) {
@@ -61,7 +64,7 @@ export function ChatHeader({
       <Link to="/chats" aria-label={t.backToChats} className={ghostButton}>
         <ChevronRight className="size-6 ltr:rotate-180" strokeWidth={2} />
       </Link>
-      <Monogram artist={artist} className="size-10 text-sm ring-1 ring-border" />
+      <FanAvatar alias={fanNo} className="size-10" />
       <div className="flex min-w-0 flex-1 flex-col ps-2">
         <p className="truncate font-display text-base font-bold leading-snug">{alias}</p>
         {typing ? (
@@ -92,6 +95,10 @@ export function ChatHeader({
           <EllipsisVertical className="size-5" strokeWidth={2} />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sideOffset={6} className="min-w-44 rounded-2xl p-1.5 shadow-soft">
+          <DropdownMenuItem className={menuItem} onSelect={onRename}>
+            <Pencil aria-hidden="true" strokeWidth={1.75} />
+            {t.nickname}
+          </DropdownMenuItem>
           <DropdownMenuItem className={menuItem} onSelect={() => setAsking("report")}>
             <Flag aria-hidden="true" strokeWidth={1.75} />
             {t.report}

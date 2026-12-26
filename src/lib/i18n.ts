@@ -34,6 +34,12 @@ const ar = {
   cancel: "إلغاء",
 
   fanAlias: (n: string) => `معجب ${n}`,
+  nickname: "اسم مستعار",
+  nicknameHint: "سمِّ هذا المعجب كما تحب. الاسم يظهر لك أنت فقط. حتى 20 حرفًا، واتركه فارغًا لتعود إلى الرقم.",
+  nicknamePlaceholder: "اكتب اسمًا مستعارًا",
+  nicknameSave: "حفظ الاسم",
+  nicknameSaved: "تم حفظ الاسم المستعار",
+  nicknameCleared: "تم حذف الاسم المستعار",
   fanOf: (name: string) => `من معجبي ${name}`,
   chatMissing: "هذه الدردشة غير موجودة",
   backToChats: "العودة إلى الدردشات",
@@ -204,6 +210,12 @@ const en: Strings = {
   cancel: "Cancel",
 
   fanAlias: (n) => `Fan ${n}`,
+  nickname: "Nickname",
+  nicknameHint: "Name this fan as you like. Only you see it. Up to 20 characters; leave it empty to go back to the number.",
+  nicknamePlaceholder: "Type a nickname",
+  nicknameSave: "Save name",
+  nicknameSaved: "Nickname saved",
+  nicknameCleared: "Nickname removed",
   fanOf: (name) => `${name} fan`,
   chatMissing: "This chat does not exist",
   backToChats: "Back to chats",
@@ -402,4 +414,9 @@ export function artistName(artist: Artist, l: Lang): string {
 /** Other fans are stored as a numbered alias; show it in the current language. */
 export function fanAlias(alias: string, t: Strings): string {
   return t.fanAlias(alias.replace(/\D+/g, ""));
+}
+
+/** How another fan is named: the nickname this fan gave them, else their number. */
+export function fanName(fan: { alias: string; nickname: string | null }, t: Strings): string {
+  return fan.nickname ?? fanAlias(fan.alias, t);
 }

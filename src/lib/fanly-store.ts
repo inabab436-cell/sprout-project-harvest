@@ -15,6 +15,7 @@ import {
   findMatchFn,
   markReadFn,
   myChatsFn,
+  namePeerFn,
   peerSeenFn,
   pingFn,
   reportPeerFn,
@@ -31,6 +32,7 @@ import {
 import { forgetSession, getSupabase, keepSession } from "./supabase-browser";
 import { DEMO_CHAT_ID, buildDemoChat, demoMessage, isDemoChat, isDemoMessage } from "./demo-chat";
 import { strings } from "./i18n";
+import { cleanNickname } from "./nickname";
 import { isPreviewHost } from "./preview-host";
 
 export type Message = {
@@ -49,6 +51,8 @@ export type Chat = {
   artistId: string;
   /** The other fan's number, e.g. "482". */
   alias: string;
+  /** The name this fan gave the other fan; only this fan sees it. */
+  nickname: string | null;
   createdAt: number;
   blocked: boolean;
   reported: boolean;
@@ -255,6 +259,7 @@ export async function loadChats(): Promise<void> {
         id: row.chat_id,
         artistId: row.artist_id,
         alias: String(row.peer_alias),
+        nickname: row.peer_nickname ?? null,
         createdAt: Date.parse(row.created_at),
         blocked: row.blocked,
         reported: row.reported,
@@ -536,6 +541,20 @@ export async function blockChat(id: string): Promise<void> {
     throw new Error("block_failed");
   }
   updateChat(id, (c) => ({ ...c, blocked: true }));
+}
+
+/** Gives the other fan of a chat a nickname only this fan sees; empty words remove it. */
+export async function nameFan(chatId: string, raw: string): Promise<string | null> {
+  let nickname: string | null;
+  try {
+    nickname = isDemoChat(chatId)
+      ? cleanNickname(raw)
+      : await namePeerFn({ data: { chatId, nickname: raw } });
+  } catch {
+    throw new Error("nickname_failed");
+  }
+  updateChat(chatId, (c) => ({ ...c, nickname }));
+  return nickname;
 }
 
 // ------------------------------------------------------------ matching

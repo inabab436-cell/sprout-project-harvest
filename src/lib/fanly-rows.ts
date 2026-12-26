@@ -14,6 +14,8 @@ export const chatRowSchema = z.object({
   // Absent until the owner's database has the edit/delete/read update.
   last_deleted: z.boolean().nullable().optional(),
   peer_read_at: z.string().nullable().optional(),
+  // Absent until the owner's database has the nickname update.
+  peer_nickname: z.string().nullable().optional(),
 });
 export type ChatRow = z.infer<typeof chatRowSchema>;
 
@@ -34,6 +36,7 @@ export const chatIdInput = z.object({ chatId: z.uuid() });
 export const sendInput = z.object({ chatId: z.uuid(), body: z.string().trim().min(1).max(2000) });
 export const editInput = z.object({ messageId: z.uuid(), body: z.string().trim().min(1).max(2000) });
 export const deleteInput = z.object({ messageId: z.uuid(), everyone: z.boolean() });
+export const nicknameInput = z.object({ chatId: z.uuid(), nickname: z.string().max(200) });
 export const matchInput = z.object({
   artistIds: z.array(z.string().regex(/^[a-z]{2,24}$/)).min(1).max(4),
 });

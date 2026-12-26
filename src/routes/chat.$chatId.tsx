@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ChatHeader } from "@/components/chat/ChatHeader";
 import { MessageActions } from "@/components/chat/MessageActions";
 import { MessageList } from "@/components/chat/MessageList";
+import { NicknameSheet } from "@/components/chat/NicknameSheet";
 import { Screen, primaryButton } from "@/components/Screen";
 import { SaveNote } from "@/components/SaveNote";
 import { getArtist } from "@/lib/artists";
@@ -21,7 +22,7 @@ import {
   useFanly,
   type Message,
 } from "@/lib/fanly-store";
-import { artistName, fanAlias, useT } from "@/lib/i18n";
+import { artistName, fanName, useT } from "@/lib/i18n";
 import type { MessageAction } from "@/lib/message-rules";
 
 export const Route = createFileRoute("/chat/$chatId")({
@@ -52,6 +53,7 @@ function ChatScreen() {
   const [held, setHeld] = useState<Message | null>(null);
   const [editing, setEditing] = useState<Message | null>(null);
   const [now, setNow] = useState<number | null>(null);
+  const [naming, setNaming] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
   const chat = chats.find((c) => c.id === chatId && !c.blocked);
@@ -114,7 +116,7 @@ function ChatScreen() {
     );
   }
 
-  const alias = fanAlias(chat.alias, t);
+  const alias = fanName(chat, t);
   const name = artistName(artist, lang);
 
   function submit(e: FormEvent) {
@@ -158,13 +160,14 @@ function ChatScreen() {
     <Screen className="h-dvh bg-card">
       <ChatHeader
         alias={alias}
-        artist={artist}
+        fanNo={chat.alias}
         typing={typing}
         seenAt={chat.peerSeenAt}
         now={now}
         reported={chat.reported}
         shared={t.bothLove(name)}
         findTo={favorite ? "/waiting" : "/pick"}
+        onRename={() => setNaming(true)}
         onReport={() => {
           reportChat(chatId).then(
             () => toast(t.reportDone),
@@ -190,6 +193,10 @@ function ChatScreen() {
         <MessageList messages={chat.messages} peerReadAt={chat.peerReadAt} typing={typing} onHold={setHeld} />
         <div ref={endRef} />
       </main>
+
+      {naming ? (
+        <NicknameSheet chatId={chatId} current={chat.nickname} open onClose={() => setNaming(false)} />
+      ) : null}
 
       <MessageActions message={held} onPick={act} onClose={() => setHeld(null)} />
 
