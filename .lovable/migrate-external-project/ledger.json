@@ -46,7 +46,7 @@
   "source": "Supabase via FANLY_APP_SB_URL / FANLY_APP_SB_ANON / FANLY_APP_SB_SERVICE",
   "outcome": "preserve",
   "status": "pending",
-  "next_action": "needs the secrets set in this project before it can be verified"
+  "next_action": "secrets set; guest search reaches the waiting screen; two-fan match still to verify"
  },
  {
   "capability": "public endpoints, callbacks, webhooks",
