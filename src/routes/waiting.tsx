@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Clock, Plus, UserRound, X } from "lucide-react";
 import { FOUND_SHOW_MS, MatchFound } from "@/components/MatchFound";
 import { Monogram } from "@/components/Monogram";
-import { Screen, Wordmark, iconButton, quietButton } from "@/components/Screen";
+import { BackButton, Screen, Wordmark, iconButton, quietButton } from "@/components/Screen";
 import type { Artist } from "@/lib/artists";
 import { getArtist } from "@/lib/artists";
 import { cancelMatch, findMatch, useFanly } from "@/lib/fanly-store";
@@ -122,7 +122,10 @@ function Waiting() {
       </div>
 
       <header className="relative flex items-center justify-between">
-        <Wordmark />
+        <div className="flex items-center gap-2">
+          <BackButton to="/pick" />
+          <Wordmark />
+        </div>
         <Link to="/chats" aria-label={t.stopSearch} className={iconButton}>
           <X className="size-5" strokeWidth={1.75} />
         </Link>

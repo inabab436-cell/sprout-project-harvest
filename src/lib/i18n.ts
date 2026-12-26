@@ -43,6 +43,7 @@ const ar = {
   fanOf: (name: string) => `من معجبي ${name}`,
   chatMissing: "هذه الدردشة غير موجودة",
   backToChats: "العودة إلى الدردشات",
+  back: "رجوع",
   report: "إبلاغ",
   reportTitle: (alias: string) => `هل تريد الإبلاغ عن ${alias}؟`,
   reportedBefore: "سبق أن أبلغت عن هذه الدردشة.",
@@ -83,7 +84,6 @@ const ar = {
   noChats2: "ابدأ دردشة جديدة وستجدها هنا.",
   youPrefix: (text: string) => `أنت: ${text}`,
   noMessages: "لا توجد رسائل بعد",
-  newChat: "دردشة جديدة",
 
   shareHint: "صورة جاهزة لتويتر.",
   shareCanvasLabel: "بطاقة مشاركة Fanly",
@@ -219,6 +219,7 @@ const en: Strings = {
   fanOf: (name) => `${name} fan`,
   chatMissing: "This chat does not exist",
   backToChats: "Back to chats",
+  back: "Back",
   report: "Report",
   reportTitle: (alias) => `Report ${alias}?`,
   reportedBefore: "You have already reported this chat.",
@@ -259,7 +260,6 @@ const en: Strings = {
   noChats2: "Start a new chat and you will find it here.",
   youPrefix: (text) => `You: ${text}`,
   noMessages: "No messages yet",
-  newChat: "New chat",
 
   shareHint: "An image ready for Twitter.",
   shareCanvasLabel: "Fanly share card",

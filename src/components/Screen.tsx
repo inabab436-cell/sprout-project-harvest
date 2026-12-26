@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
-import { Languages } from "lucide-react";
+import { Link, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
+import { ChevronRight, Languages } from "lucide-react";
 import { setLang, useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +57,26 @@ export function Wordmark({ className }: { className?: string }) {
     >
       <Logo />
       Fanly
+    </Link>
+  );
+}
+
+/**
+ * Back arrow for a screen's top bar: returns to the screen the fan came from, or to `to`
+ * when the app was opened on this screen. `fixed` always goes to `to`.
+ */
+export function BackButton({ to, fixed }: { to: "/" | "/pick" | "/chats"; fixed?: boolean }) {
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
+  const { t } = useT();
+  function goBack(event: MouseEvent) {
+    if (fixed || !canGoBack) return;
+    event.preventDefault();
+    router.history.back();
+  }
+  return (
+    <Link to={to} aria-label={t.back} onClick={goBack} className={iconButton}>
+      <ChevronRight className="size-5 ltr:rotate-180" strokeWidth={1.75} />
     </Link>
   );
 }

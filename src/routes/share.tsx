@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
+import { FindFanLink } from "@/components/FindFanLink";
 import { Screen, iconButton, primaryButton } from "@/components/Screen";
 import { artistPhoto } from "@/lib/artist-photos";
 import { getArtist, type Artist } from "@/lib/artists";
@@ -152,7 +153,7 @@ function ShareCard() {
 
   return (
     <Screen>
-      <header className="flex items-center px-4 pt-safe">
+      <header className="flex items-center justify-between px-4 pt-safe">
         <Link
           to="/chats"
           aria-label={t.backToChats}
@@ -160,6 +161,7 @@ function ShareCard() {
         >
           <ChevronRight className="size-5 ltr:rotate-180" strokeWidth={1.75} />
         </Link>
+        <FindFanLink />
       </header>
 
       <main className="flex-1 px-6 pt-6">

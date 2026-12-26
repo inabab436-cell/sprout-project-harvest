@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Monogram } from "@/components/Monogram";
-import { LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
+import { BackButton, LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
 import { ARTISTS } from "@/lib/artists";
 import { toggleArtist, useFanly } from "@/lib/fanly-store";
 import { artistName, useT } from "@/lib/i18n";
@@ -31,7 +31,10 @@ function Pick() {
   return (
     <Screen>
       <header className="flex items-center justify-between px-6 pt-safe">
-        <Wordmark />
+        <div className="flex items-center gap-2">
+          <BackButton to="/" />
+          <Wordmark />
+        </div>
         <LangToggle />
       </header>
 

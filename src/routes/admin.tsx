@@ -8,7 +8,7 @@ import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminOverview } from "@/components/admin/AdminOverview";
 import { AdminReports } from "@/components/admin/AdminReports";
 import { Note, smallButton } from "@/components/admin/parts";
-import { Screen, Wordmark } from "@/components/Screen";
+import { BackButton, Screen, Wordmark } from "@/components/Screen";
 import { panelSignOutFn, panelStatusFn } from "@/lib/fanly-admin.functions";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -54,7 +54,10 @@ function Admin() {
   return (
     <Screen className="px-6 pt-safe pb-safe">
       <header className="flex items-center justify-between">
-        <Wordmark />
+        <div className="flex items-center gap-2">
+          <BackButton to="/" fixed />
+          <Wordmark />
+        </div>
         {unlocked ? (
           <button type="button" disabled={exit.isPending} className={smallButton} onClick={() => exit.mutate()}>
             {t.admin.exit}

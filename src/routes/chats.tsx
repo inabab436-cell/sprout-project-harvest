@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LogIn, UserRound } from "lucide-react";
+import { LogIn, Search, UserRound } from "lucide-react";
 import { FanAvatar } from "@/components/FanAvatar";
 import { FanBadge } from "@/components/FanBadge";
-import { LangToggle, Screen, Wordmark, iconButton, primaryButton } from "@/components/Screen";
+import { BackButton, LangToggle, Screen, Wordmark, iconButton, primaryButton } from "@/components/Screen";
 import { SaveNote } from "@/components/SaveNote";
 import { getArtist } from "@/lib/artists";
 import { useFanly } from "@/lib/fanly-store";
@@ -34,7 +34,10 @@ function Chats() {
   return (
     <Screen>
       <header className="flex items-center justify-between px-6 pt-safe">
-        <Wordmark />
+        <div className="flex items-center gap-2">
+          <BackButton to="/" fixed />
+          <Wordmark />
+        </div>
         <div className="flex items-center gap-2">
           <LangToggle />
           {account === "saved" ? (
@@ -104,11 +107,13 @@ function Chats() {
         <div className="pointer-events-auto mx-auto w-full max-w-[430px] px-6 pt-8 pb-safe">
           {favorite ? (
             <Link to="/waiting" className={primaryButton}>
-              {t.newChat}
+              <Search aria-hidden="true" className="size-5" strokeWidth={2} />
+              {t.findFan}
             </Link>
           ) : (
             <Link to="/pick" className={primaryButton}>
-              {t.newChat}
+              <Search aria-hidden="true" className="size-5" strokeWidth={2} />
+              {t.findFan}
             </Link>
           )}
         </div>

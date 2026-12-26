@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { GoogleButton } from "@/components/GoogleButton";
-import { LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
+import { FindFanLink } from "@/components/FindFanLink";
+import { BackButton, LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
 import { saveWithGoogle, useFanly } from "@/lib/fanly-store";
 import { oauthFailure } from "@/lib/oauth-return";
 import { useT } from "@/lib/i18n";
@@ -46,9 +47,15 @@ function Save() {
 
   return (
     <Screen className="px-6 pt-safe pb-safe">
-      <header className="flex items-center justify-between">
-        <Wordmark />
-        <LangToggle />
+      <header className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <BackButton to="/chats" />
+          <Wordmark />
+        </div>
+        <div className="flex items-center gap-2">
+          <FindFanLink />
+          <LangToggle />
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col justify-center py-8">
