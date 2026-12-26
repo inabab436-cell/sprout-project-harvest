@@ -79,15 +79,11 @@ const ar = {
   searchingHint: "لحظات ونوصلك بمن يحبّ فنانتك مثلك.",
   stopSearch: "إيقاف البحث",
 
-  shareCard: "بطاقة المشاركة",
   noChats1: "لا توجد دردشات بعد.",
   noChats2: "ابدأ دردشة جديدة وستجدها هنا.",
   youPrefix: (text: string) => `أنت: ${text}`,
   noMessages: "لا توجد رسائل بعد",
 
-  shareHint: "صورة جاهزة لتويتر.",
-  shareCanvasLabel: "بطاقة مشاركة Fanly",
-  saveImage: "حفظ الصورة",
   cardFanOf: "أنا من معجبي",
   cardOn: "أنا على",
   cardInvite: "تعالَ ندردش مع معجبين مثلنا.",
@@ -255,15 +251,11 @@ const en: Strings = {
   searchingHint: "A moment, and we connect you with someone who loves your artist too.",
   stopSearch: "Stop searching",
 
-  shareCard: "Share card",
   noChats1: "No chats yet.",
   noChats2: "Start a new chat and you will find it here.",
   youPrefix: (text) => `You: ${text}`,
   noMessages: "No messages yet",
 
-  shareHint: "An image ready for Twitter.",
-  shareCanvasLabel: "Fanly share card",
-  saveImage: "Save image",
   cardFanOf: "I'm a fan of",
   cardOn: "I'm on",
   cardInvite: "Come chat with fans like us.",
