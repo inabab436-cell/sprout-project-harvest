@@ -4,8 +4,8 @@ import { useFanly } from "@/lib/fanly-store";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** "Find a fan" for a screen's top bar: starts a search, or the artist choice when none is chosen yet. */
-export function FindFanLink({ className }: { className?: string }) {
+/** "Find a fan" for a screen's top bar: starts a search, or the artist choice when none is chosen yet. `full` keeps the label at every width. */
+export function FindFanLink({ className, full = false }: { className?: string; full?: boolean }) {
   const { favorite } = useFanly();
   const { t } = useT();
   return (
@@ -18,7 +18,7 @@ export function FindFanLink({ className }: { className?: string }) {
       )}
     >
       <Search aria-hidden="true" className="size-4" strokeWidth={2} />
-      <span className="max-[400px]:hidden">{t.findFan}</span>
+      <span className={full ? undefined : "max-[400px]:hidden"}>{t.findFan}</span>
     </Link>
   );
 }

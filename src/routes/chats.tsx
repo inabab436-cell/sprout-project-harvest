@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LogIn, Search, UserRound } from "lucide-react";
+import { LogIn, UserRound } from "lucide-react";
 import { FanAvatar } from "@/components/FanAvatar";
+import { FindFanLink } from "@/components/FindFanLink";
 import { FanBadge } from "@/components/FanBadge";
-import { BackButton, LangToggle, Screen, Wordmark, iconButton, primaryButton } from "@/components/Screen";
+import { BackButton, LangToggle, Screen, Wordmark, iconButton } from "@/components/Screen";
 import { SaveNote } from "@/components/SaveNote";
 import { getArtist } from "@/lib/artists";
 import { useFanly } from "@/lib/fanly-store";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/chats")({
 
 
 function Chats() {
-  const { ready, authReady, account, favorite, chats, chatsLoaded } = useFanly();
+  const { ready, authReady, account, chats, chatsLoaded } = useFanly();
   const { t } = useT();
   const visible = chats.filter((c) => !c.blocked);
   const settled = ready && authReady && (account === "none" || chatsLoaded);
@@ -52,8 +53,14 @@ function Chats() {
         </div>
       </header>
 
-      <main className="flex-1 px-6 pb-36 pt-8">
-        <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.chats}</h1>
+      <main className="flex-1 px-6 pb-10 pt-8">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+          <h1 className="min-w-0 truncate font-display text-[1.375rem] font-bold leading-snug">{t.chats}</h1>
+          <FindFanLink
+            full
+            className="h-11 rounded-full bg-blossom px-4 text-sm text-blossom-foreground shadow-soft active:bg-blossom/90"
+          />
+        </div>
 
         {visible.length > 0 && account === "guest" ? (
           <SaveNote className="mt-5" text={t.guestNoteList} />
@@ -103,21 +110,6 @@ function Chats() {
         )}
       </main>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 bg-linear-to-t from-background from-60% to-transparent">
-        <div className="pointer-events-auto mx-auto w-full max-w-[430px] px-6 pt-8 pb-safe">
-          {favorite ? (
-            <Link to="/waiting" className={primaryButton}>
-              <Search aria-hidden="true" className="size-5" strokeWidth={2} />
-              {t.findFan}
-            </Link>
-          ) : (
-            <Link to="/pick" className={primaryButton}>
-              <Search aria-hidden="true" className="size-5" strokeWidth={2} />
-              {t.findFan}
-            </Link>
-          )}
-        </div>
-      </div>
     </Screen>
   );
 }
