@@ -9,6 +9,7 @@ import cyrine from "@/assets/artists/cyrine.webp";
 import haifa from "@/assets/artists/haifa.webp";
 import elissa from "@/assets/artists/elissa.webp";
 import nawal from "@/assets/artists/nawal.webp";
+import assala from "@/assets/artists/assala.webp";
 
 /**
  * Portraits by artist id; an artist without one falls back to her letter monogram.
@@ -26,6 +27,7 @@ const PHOTOS: Readonly<Record<string, string>> = {
   haifa,
   elissa,
   nawal,
+  assala,
 };
 
 export function artistPhoto(id: string): string | undefined {

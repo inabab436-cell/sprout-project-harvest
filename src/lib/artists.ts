@@ -18,6 +18,7 @@ export const ARTISTS: readonly Artist[] = [
   { id: "cyrine", name: "سيرين عبد النور", nameEn: "Cyrine Abdelnour", hue: 195 },
   { id: "carole", name: "كارول سماحة", nameEn: "Carole Samaha", hue: 270 },
   { id: "nadine", name: "نادين نجيم", nameEn: "Nadine Njeim", hue: 120 },
+  { id: "assala", name: "أصالة", nameEn: "Assala", hue: 5 },
 ];
 
 export function getArtist(id: string | null | undefined): Artist | undefined {
