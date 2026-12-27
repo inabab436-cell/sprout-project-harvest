@@ -7,6 +7,7 @@ import { AdminChats } from "@/components/admin/AdminChats";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminOverview } from "@/components/admin/AdminOverview";
 import { AdminReports } from "@/components/admin/AdminReports";
+import { AdminSuggestions } from "@/components/admin/AdminSuggestions";
 import { Note, smallButton } from "@/components/admin/parts";
 import { BackButton, Screen, Wordmark } from "@/components/Screen";
 import { panelSignOutFn, panelStatusFn } from "@/lib/fanly-admin.functions";
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/admin")({
   component: Admin,
 });
 
-const TABS = ["overview", "chats", "reports", "accounts"] as const;
+const TABS = ["overview", "chats", "reports", "suggestions", "accounts"] as const;
 
 function Admin() {
   const { t } = useT();
@@ -47,6 +48,7 @@ function Admin() {
     overview: t.admin.tabOverview,
     chats: t.admin.tabChats,
     reports: t.admin.tabReports,
+    suggestions: t.admin.tabSuggestions,
     accounts: t.admin.tabAccounts,
   };
   const unlocked = status.data?.unlocked === true;
@@ -74,7 +76,7 @@ function Admin() {
       ) : (
         <main className="flex-1 pb-10 pt-7">
           <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.admin.title}</h1>
-          <nav className="mt-4 mb-5 grid grid-cols-4 gap-1 rounded-2xl bg-secondary p-1">
+          <nav className="mt-4 mb-5 grid grid-cols-5 gap-1 rounded-2xl bg-secondary p-1">
             {TABS.map((name) => (
               <Link
                 key={name}
@@ -92,6 +94,7 @@ function Admin() {
           {current === "overview" ? <AdminOverview /> : null}
           {current === "chats" ? <AdminChats chatId={chat} /> : null}
           {current === "reports" ? <AdminReports /> : null}
+          {current === "suggestions" ? <AdminSuggestions /> : null}
           {current === "accounts" ? <AdminAccounts /> : null}
         </main>
       )}

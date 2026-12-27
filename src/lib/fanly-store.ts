@@ -20,6 +20,7 @@ import {
   pingFn,
   reportPeerFn,
   sendMessageFn,
+  suggestArtistFn,
   typingFn,
 } from "./fanly-chat.functions";
 import {
@@ -596,6 +597,16 @@ export async function findMatch(artistIds: string[]): Promise<string | null> {
 export async function cancelMatch(): Promise<void> {
   if (!state.userId) return;
   await cancelMatchFn().catch(() => undefined);
+}
+
+/** Sends the owner an artist to add. False when this fan already sent today's limit. */
+export async function suggestArtist(name: string): Promise<boolean> {
+  await ensureSession();
+  try {
+    return await suggestArtistFn({ data: { name } });
+  } catch {
+    throw new Error("suggest_failed");
+  }
 }
 
 // ------------------------------------------------------------ account

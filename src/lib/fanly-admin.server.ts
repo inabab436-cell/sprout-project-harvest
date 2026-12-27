@@ -10,11 +10,13 @@ import {
   adminChatSchema,
   overviewSchema,
   reportSchema,
+  suggestionSchema,
   type Account,
   type AdminChat,
   type Overview,
   type Report,
   type SignInResult,
+  type Suggestion,
 } from "./fanly-admin-rows";
 import { messageRowSchema, type MessageRow } from "./fanly-rows";
 import { banDuration, type Restriction } from "./restriction";
@@ -134,6 +136,11 @@ export async function reports(): Promise<Report[]> {
   return z.array(reportSchema).parse((await rpc("fanly_admin_reports")) ?? []);
 }
 
+export async function suggestions(): Promise<Suggestion[]> {
+  await requireOwner();
+  return z.array(suggestionSchema).parse((await rpc("fanly_admin_suggestions")) ?? []);
+}
+
 export async function accounts(): Promise<Account[]> {
   await requireOwner();
   return z.array(accountSchema).parse((await rpc("fanly_admin_accounts")) ?? []);
@@ -144,6 +151,11 @@ export async function accounts(): Promise<Account[]> {
 export async function handleReport(reportId: string, handled: boolean): Promise<void> {
   await requireOwner();
   await rpc("fanly_admin_handle_report", { p_id: reportId, p_handled: handled });
+}
+
+export async function handleSuggestion(name: string, handled: boolean): Promise<void> {
+  await requireOwner();
+  await rpc("fanly_admin_handle_suggestion", { p_name: name, p_handled: handled });
 }
 
 function failed(action: string, message: string): never {

@@ -4,6 +4,7 @@ import {
   deleteInput,
   editEmailInput,
   handleReportInput,
+  handleSuggestionInput,
   restrictInput,
   signInInput,
 } from "./fanly-admin-rows";
@@ -35,12 +36,21 @@ export const panelMessagesFn = createServerFn({ method: "GET" })
 
 export const panelReportsFn = createServerFn({ method: "GET" }).handler(async () => panel.reports());
 
+export const panelSuggestionsFn = createServerFn({ method: "GET" }).handler(async () => panel.suggestions());
+
 export const panelAccountsFn = createServerFn({ method: "GET" }).handler(async () => panel.accounts());
 
 export const panelHandleReportFn = createServerFn({ method: "POST" })
   .inputValidator((d) => handleReportInput.parse(d))
   .handler(async ({ data }) => {
     await panel.handleReport(data.reportId, data.handled);
+    return { ok: true };
+  });
+
+export const panelHandleSuggestionFn = createServerFn({ method: "POST" })
+  .inputValidator((d) => handleSuggestionInput.parse(d))
+  .handler(async ({ data }) => {
+    await panel.handleSuggestion(data.name, data.handled);
     return { ok: true };
   });
 

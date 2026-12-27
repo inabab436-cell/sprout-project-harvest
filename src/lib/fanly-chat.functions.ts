@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { fanlyAuth } from "./fanly-auth.middleware";
 import * as chat from "./fanly-chat.server";
-import { chatIdInput, deleteInput, editInput, matchInput, nicknameInput, sendInput } from "./fanly-rows";
+import { chatIdInput, deleteInput, editInput, matchInput, nicknameInput, sendInput, suggestInput } from "./fanly-rows";
 
 // Every function acts as context.userId, the fan verified by fanlyAuth.
 
@@ -79,3 +79,9 @@ export const namePeerFn = createServerFn({ method: "POST" })
   .middleware([fanlyAuth])
   .inputValidator((d) => nicknameInput.parse(d))
   .handler(async ({ data, context }) => chat.namePeer(context.userId, data.chatId, data.nickname));
+
+/** False when this fan has sent today's limit of suggestions. */
+export const suggestArtistFn = createServerFn({ method: "POST" })
+  .middleware([fanlyAuth])
+  .inputValidator((d) => suggestInput.parse(d))
+  .handler(async ({ data, context }) => chat.suggestArtist(context.userId, data.name));

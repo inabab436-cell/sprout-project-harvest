@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Monogram } from "@/components/Monogram";
 import { BackButton, LangToggle, Screen, Wordmark, primaryButton } from "@/components/Screen";
+import { SuggestArtist } from "@/components/SuggestArtist";
 import { ARTISTS } from "@/lib/artists";
 import { toggleArtist, useFanly } from "@/lib/fanly-store";
 import { artistName, useT } from "@/lib/i18n";
@@ -39,8 +40,13 @@ function Pick() {
       </header>
 
       <main className="flex-1 px-6 pb-44 pt-8">
-        <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.pickTitle}</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">{t.pickHint}</p>
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="font-display text-[1.375rem] font-bold leading-snug">{t.pickTitle}</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">{t.pickHint}</p>
+          </div>
+          <SuggestArtist />
+        </div>
 
         <div role="group" aria-label={t.favoriteLabel} className="mt-7 grid grid-cols-2 gap-3">
           {ARTISTS.map((artist) => {

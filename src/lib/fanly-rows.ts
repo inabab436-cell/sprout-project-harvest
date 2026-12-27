@@ -1,5 +1,6 @@
 // Shapes shared by the browser and the server for chat data and chat requests.
 import { z } from "zod";
+import { cleanSuggestion } from "./suggestion";
 
 export const chatRowSchema = z.object({
   chat_id: z.string(),
@@ -37,6 +38,17 @@ export const sendInput = z.object({ chatId: z.uuid(), body: z.string().trim().mi
 export const editInput = z.object({ messageId: z.uuid(), body: z.string().trim().min(1).max(2000) });
 export const deleteInput = z.object({ messageId: z.uuid(), everyone: z.boolean() });
 export const nicknameInput = z.object({ chatId: z.uuid(), nickname: z.string().max(200) });
+export const suggestInput = z.object({
+  name: z
+    .string()
+    .max(200)
+    .transform((raw, ctx) => {
+      const name = cleanSuggestion(raw);
+      if (name !== null) return name;
+      ctx.addIssue({ code: "custom", message: "name_too_short" });
+      return z.NEVER;
+    }),
+});
 export const matchInput = z.object({
   artistIds: z.array(z.string().regex(/^[a-z]{2,24}$/)).min(1).max(4),
 });

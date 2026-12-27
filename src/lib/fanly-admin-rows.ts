@@ -49,6 +49,15 @@ export const reportSchema = z.object({
 });
 export type Report = z.infer<typeof reportSchema>;
 
+/** One suggested artist, with how many fans asked for them. */
+export const suggestionSchema = z.object({
+  name: z.string(),
+  fans: z.number(),
+  last_at: z.string(),
+  handled: z.boolean(),
+});
+export type Suggestion = z.infer<typeof suggestionSchema>;
+
 export const accountSchema = z.object({
   user_id: z.string(),
   email: z.string().nullable(),
@@ -75,6 +84,7 @@ export const signInInput = z.object({
 });
 export const adminChatInput = z.object({ chatId: z.uuid() });
 export const handleReportInput = z.object({ reportId: z.uuid(), handled: z.boolean() });
+export const handleSuggestionInput = z.object({ name: z.string().min(1).max(40), handled: z.boolean() });
 export const restrictInput = z.object({ userId: z.uuid(), restriction: z.enum(RESTRICTIONS) });
 export const editEmailInput = z.object({ userId: z.uuid(), email: z.email().max(200) });
 export const deleteInput = z.object({ userId: z.uuid() });

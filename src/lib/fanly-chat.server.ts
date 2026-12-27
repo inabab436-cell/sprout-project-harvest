@@ -92,3 +92,8 @@ export async function namePeer(userId: string, chatId: string, raw: string): Pro
   });
   return typeof saved === "string" ? saved : null;
 }
+
+/** Passes an artist's name on to the owner's panel; false when the fan reached the daily limit. */
+export async function suggestArtist(userId: string, name: string): Promise<boolean> {
+  return (await call("fanly_suggest_artist", { p_uid: userId, p_name: name })) === true;
+}
