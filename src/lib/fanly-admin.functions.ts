@@ -38,6 +38,8 @@ export const panelReportsFn = createServerFn({ method: "GET" }).handler(async ()
 
 export const panelSuggestionsFn = createServerFn({ method: "GET" }).handler(async () => panel.suggestions());
 
+export const panelVisitsFn = createServerFn({ method: "GET" }).handler(async () => panel.visits());
+
 export const panelAccountsFn = createServerFn({ method: "GET" }).handler(async () => panel.accounts());
 
 export const panelHandleReportFn = createServerFn({ method: "POST" })

@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { trackVisit } from "@/lib/visit-tracker";
 import { LANG_KEY, useT } from "@/lib/i18n";
 
 // Applies a saved English choice before the first paint, so the page never flashes in Arabic.
@@ -143,6 +144,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { lang, t } = useT();
+
+  useEffect(() => trackVisit(), []);
 
   // Reveal the page once it has been drawn in the saved language.
   useEffect(() => {

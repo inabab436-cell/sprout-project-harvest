@@ -58,6 +58,29 @@ export const suggestionSchema = z.object({
 });
 export type Suggestion = z.infer<typeof suggestionSchema>;
 
+/** One visit to the app: from where, when, and how long the app was in front. */
+export const visitSchema = z.object({
+  id: z.string(),
+  started_at: z.string(),
+  seconds: z.number(),
+  here: z.boolean(),
+  country: z.string().nullable(),
+  city: z.string().nullable(),
+  time_zone: z.string().nullable(),
+});
+export type Visit = z.infer<typeof visitSchema>;
+
+export const visitsSchema = z.object({
+  here_now: z.number(),
+  visitors_day: z.number(),
+  visitors: z.number(),
+  visits: z.number(),
+  average_seconds: z.number(),
+  countries: z.array(z.object({ country: z.string(), visitors: z.number() })),
+  recent: z.array(visitSchema),
+});
+export type Visits = z.infer<typeof visitsSchema>;
+
 export const accountSchema = z.object({
   user_id: z.string(),
   email: z.string().nullable(),

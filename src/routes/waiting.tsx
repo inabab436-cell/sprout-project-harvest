@@ -3,11 +3,12 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Clock, Plus, UserRound, X } from "lucide-react";
 import { FOUND_SHOW_MS, MatchFound } from "@/components/MatchFound";
 import { Monogram } from "@/components/Monogram";
-import { BackButton, Screen, Wordmark, iconButton, quietButton } from "@/components/Screen";
+import { BackButton, Screen, Wordmark, iconButton, primaryButton, quietButton } from "@/components/Screen";
 import type { Artist } from "@/lib/artists";
 import { getArtist } from "@/lib/artists";
 import { cancelMatch, findMatch, useFanly } from "@/lib/fanly-store";
 import { artistName, useT } from "@/lib/i18n";
+import { nobodyOnline } from "@/lib/search-wait";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/waiting")({
@@ -105,6 +106,8 @@ function Waiting() {
   const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
   const ss = String(elapsed % 60).padStart(2, "0");
 
+  const nobody = !failed && nobodyOnline(elapsed);
+
   const [lead, ...others] = artists;
 
   if (foundChatId) {
@@ -175,12 +178,15 @@ function Waiting() {
           </span>
         </div>
 
-        <h1 className="mt-7 font-display text-[1.375rem] font-extrabold leading-snug">
-          {failed ? t.matchError : t.searching}
+        <h1
+          aria-live="polite"
+          className="mt-7 max-w-[19rem] text-balance font-display text-[1.375rem] font-extrabold leading-snug"
+        >
+          {failed ? t.matchError : nobody ? t.noFansNow : t.searching}
         </h1>
         {failed ? null : (
           <p className="mt-1.5 max-w-[17rem] text-sm leading-relaxed text-muted-foreground">
-            {t.searchingHint}
+            {nobody ? t.noFansHint : t.searchingHint}
           </p>
         )}
 
@@ -220,7 +226,13 @@ function Waiting() {
         </div>
       </main>
 
-      {extras.length === 0 ? (
+      {nobody ? (
+        <div className="relative pb-4">
+          <Link to="/pick" className={primaryButton}>
+            {t.otherArtist}
+          </Link>
+        </div>
+      ) : extras.length === 0 ? (
         <div className="relative pb-4">
           <Link to="/pick" className={`${quietButton} w-full gap-2`}>
             <Plus aria-hidden="true" className="size-4" strokeWidth={1.75} />
